@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/assets/physresponse-logo.png" width="420" alt="PhysResponse">
   <h1>Probing the Physics of Video Generation<br>with Controlled Interventions</h1>
-  <p><strong><a href="https://aliensco.github.io/PhysResponse-homepage/">Project page</a> &nbsp; · &nbsp; <a href="https://aliensco.github.io/PhysResponse-homepage/#video">Video</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2611.24419">Paper</a> &nbsp; · &nbsp; <a href="https://huggingface.co/datasets/aliensco2025/PhysResponse">Dataset</a> &nbsp; · &nbsp; <a href="#reproduce-the-pair-scores">Quickstart</a></strong></p>
+  <p><strong><a href="https://aliensco.github.io/PhysResponse-homepage/">Project page</a> &nbsp; · &nbsp; <a href="https://aliensco.github.io/PhysResponse-homepage/#video">Video</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2611.24419">Paper</a> &nbsp; · &nbsp; <a href="https://huggingface.co/datasets/aliensco2025/PhysResponse">Dataset</a> &nbsp; · &nbsp; <a href="#pretrained-models">Weights</a> &nbsp; · &nbsp; <a href="#reproduce-the-pair-scores">Quickstart</a></strong></p>
   <p>
     <img src="docs/assets/sysu.png" width="27%" alt="Sun Yat-sen University">
     &nbsp;&nbsp;
@@ -31,6 +31,15 @@ In Core100 cases T09_C02 and T09_C03, the upper book stays supported at **3.71 m
 - **Critical-event response.** Does the generated video reproduce the reference event on each side of the transition? NearAcc and FarAcc report class-balanced accuracy using the benchmark’s 20% distance cutoff. PairAcc credits a paired event when both endpoints match their references.
 
 <p align="center"><img src="docs/assets/inversion.gif" width="100%" alt="Animated illustration of image-plane trajectory fitting, depth lifting, and simulator inversion."></p>
+
+## Pretrained models
+
+Both adapters use [Wan2.2-TI2V-5B](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B). Each file includes the LoRA weights and the Harmonic numerical conditioner. A standard LoRA loader alone will omit the numerical conditioner.
+
+| Model | Training prompts | Weights |
+|---|---|---|
+| [PR-S](https://huggingface.co/aliensco2025/PhysResponse-PR-S-Wan2.2-5B) | Standard | [Download safetensors](https://huggingface.co/aliensco2025/PhysResponse-PR-S-Wan2.2-5B/resolve/9fa11deeacbfd339a5637cb1d99b484b255e0056/adapter/model.safetensors) |
+| [PR-D](https://huggingface.co/aliensco2025/PhysResponse-PR-D-Wan2.2-5B) | Detailed | [Download safetensors](https://huggingface.co/aliensco2025/PhysResponse-PR-D-Wan2.2-5B/resolve/8bef9dfe44ec3a813c8d17fb2ce8361259499037/adapter/model.safetensors) |
 
 ## Fine-tuning results
 
